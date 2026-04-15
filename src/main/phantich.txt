@@ -1,0 +1,22 @@
+Các công cụ/Annotation sẽ sử dụng
+- @Positive: đảm bảo giá vé luôn phải > 0
+- Custom Annotation (class-level)
+ + Giá vé trẻ em phải < giá vé người lớn
+ + endDate phải sau startDate
+
+Luồng xử lí
+User nhập form (Thymeleaf) -> Submit POST/tours/create -> Controller nhận DTO + @Valid
+-> Bean Validation chạy:
+      - @Positive
+      - @FutureOrPresent
+      - Custom Validator (class-level)
+-> Thành công: lưu
+<-> Có lỗi:  BindingResult chứa lỗi -> return lại form (giữ data + show lỗi)
+
+Test case
+1. Giá vé người lớn < vé trẻ em
+-> Bị chặn bởi @ValidPrice -> lỗi hiển thị ở childPrice
+2. Mã tour để trống
+-> hiện lỗi
+3. Ngày đảo ngược
+-> @ValidDate
